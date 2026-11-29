@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><title>MoneyOS</title>
+<style>
+:root{--bg:#090b10;--card:#11151d;--line:#252c39;--text:#f4f6fb;--muted:#8f98aa;--a:#8b7cff;--g:#47d18c;--r:#ff6678}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#090b10,#0d1017);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+.app{max-width:760px;margin:auto;padding:20px 18px 92px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}.brand{font-size:23px;font-weight:800}.brand span{color:var(--a)}.gear{width:42px;height:42px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:white}
+.hello{color:var(--muted);font-size:14px}.hero{margin-top:7px;padding:22px;border-radius:25px;border:1px solid #293142;background:linear-gradient(135deg,#151b29,#11151d);box-shadow:0 20px 60px #0004}.label{font-size:12px;color:var(--muted)}.balance{font-size:40px;font-weight:800;letter-spacing:-1.7px;margin:6px 0}.green{color:var(--g)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:12px}.mini,.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px}.v{font-size:20px;font-weight:750;margin-top:5px}.s{font-size:11px;color:var(--muted);margin-top:4px}.section{margin-top:24px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.head h2{font-size:17px;margin:0}.link{font-size:12px;color:var(--a)}
+.chart{height:190px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}.chart svg{width:100%;height:100%}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.action{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:left;color:var(--text)}.action b{display:block;margin-bottom:5px}.action span{font-size:11px;color:var(--muted)}
+.tx{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.txicon{width:38px;height:38px;border-radius:13px;background:#171c26;display:grid;place-items:center}.txmain{flex:1}.txmain b{display:block;font-size:14px}.txmain span{font-size:11px;color:var(--muted)}.amount{font-weight:750}.red{color:var(--r)}
+.page{display:none}.page.active{display:block}.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}.field{margin-bottom:13px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;background:#0b0e14;color:var(--text);border:1px solid var(--line);border-radius:13px;padding:12px;outline:none}.primary{width:100%;background:var(--a);color:white;padding:13px;border-radius:14px;font-weight:800}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b0d10ee;backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:9px max(16px,calc((100vw - 760px)/2));display:grid;grid-template-columns:repeat(4,1fr);z-index:5}.nav button{color:var(--muted);font-size:11px}.nav button.active{color:white}.nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body><div class="app">
+<div class="top"><div class="brand">Money<span>OS</span></div><button class="gear" onclick="page('settings')">⚙️</button></div>
+
+<section id="dashboard" class="page active">
+<div class="hello">Bonjour 👋</div>
+<div class="hero"><div class="label">Patrimoine suivi</div><div class="balance" id="total">70,00 €</div><div class="green" id="delta">+0,00 € ce mois</div></div>
+<div class="grid">
+<div class="mini"><div class="label">Capital</div><div class="v" id="capital">0,00 €</div><div class="s">Revente & projets</div></div>
+<div class="mini"><div class="label">Épargne</div><div class="v" id="saving">0,00 €</div><div class="s">Réserve</div></div>
+<div class="mini"><div class="label">Bénéfices</div><div class="v" id="profit">0,00 €</div><div class="s">Revente réalisée</div></div>
+<div class="mini"><div class="label">Objectif</div><div class="v" id="goal">14 %</div><div class="s">vers 500 €</div></div>
+</div>
+<div class="section"><div class="head"><h2>Évolution du capital</h2><span class="link">12 mois</span></div>
+<div class="chart"><svg viewBox="0 0 600 180" preserveAspectRatio="none">
+<path d="M0 148 C70 145 80 135 135 139 S205 115 260 126 S320 90 375 105 S440 64 490 78 S545 35 600 44" fill="none" stroke="#8b7cff" stroke-width="4"/>
+<path d="M0 148 C70 145 80 135 135 139 S205 115 260 126 S320 90 375 105 S440 64 490 78 S545 35 600 44 L600 180 L0 180Z" fill="#8b7cff" opacity=".10"/>
+<g stroke="#252c39"><line x1="0" y1="150" x2="600" y2="150"/><line x1="0" y1="100" x2="600" y2="100"/><line x1="0" y1="50" x2="600" y2="50"/></g></svg></div></div>
+<div class="section"><div class="head"><h2>Actions rapides</h2></div><div class="actions">
+<button class="action" onclick="page('add')"><b>＋ Transaction</b><span>Entrée ou sortie</span></button>
+<button class="action" onclick="page('resale')"><b>↻ Revente</b><span>Suivre un objet</span></button>
+<button class="action" onclick="page('goals')"><b>🎯 Objectifs</b><span>Suivre tes paliers</span></button>
+<button class="action" onclick="page('projects')"><b>🚀 Projet</b><span>Business & idées</span></button>
+</div></div>
+<div class="section"><div class="head"><h2>Derniers mouvements</h2></div><div id="txlist"></div></div>
+</section>
+
+<section id="add" class="page"><div class="head"><h2>Nouvelle transaction</h2></div><div class="form">
+<div class="field"><label>Libellé</label><input id="name" placeholder="Ex. Vente manga"></div>
+<div class="field"><label>Montant (€)</label><input id="amount" type="number" step=".01"></div>
+<div class="field"><label>Type</label><select id="type"><option value="in">Entrée</option><option value="out">Sortie</option></select></div>
+<div class="field"><label>Catégorie</label><select id="cat"><option>Capital</option><option>Épargne</option><option>Plaisir</option><option>Cadeaux</option><option>Projet</option><option>Autre</option></select></div>
+<button class="primary" onclick="addTx()">Enregistrer</button></div></section>
+
+<section id="resale" class="page"><div class="head"><h2>Achat-Revente</h2></div><div class="form">
+<div class="field"><label>Objet</label><input id="rname" placeholder="Ex. Pokémon / sneakers"></div>
+<div class="field"><label>Prix d'achat (€)</label><input id="rbuy" type="number" step=".01"></div>
+<div class="field"><label>Prix de revente visé (€)</label><input id="rsell" type="number" step=".01"></div>
+<button class="primary" onclick="addResale()">Ajouter</button></div><div id="resales" class="section"></div></section>
+
+<section id="goals" class="page"><div class="head"><h2>Objectifs</h2></div><div class="card"><div class="label">Premier palier</div><div class="v">500 €</div><div style="height:10px;background:#252c39;border-radius:99px;margin-top:14px;overflow:hidden"><div id="bar" style="height:100%;background:#8b7cff;width:14%"></div></div><div id="goaltext" class="s">70 / 500 €</div></div>
+<div class="grid"><div class="mini"><div class="label">Palier 2</div><div class="v">2 000 €</div><div class="s">Plusieurs moteurs</div></div><div class="mini"><div class="label">Palier 3</div><div class="v">10 000 €</div><div class="s">Capital structuré</div></div></div></section>
+
+<section id="projects" class="page"><div class="head"><h2>Projets & Business</h2></div><div class="card">
+<div class="tx"><div class="txicon">♻️</div><div class="txmain"><b>Achat-Revente</b><span>Capital actif</span></div></div>
+<div class="tx"><div class="txicon">💻</div><div class="txmain"><b>Services / IA</b><span>À développer</span></div></div>
+<div class="tx"><div class="txicon">📱</div><div class="txmain"><b>MoneyOS</b><span>Application personnelle</span></div></div>
+</div></section>
+
+<section id="settings" class="page"><div class="head"><h2>Réglages</h2></div><div class="form"><div class="field"><label>Solde de départ</label><input id="start" type="number" value="70"></div><button class="primary" onclick="saveStart()">Enregistrer</button></div></section>
+</div>
+<nav class="nav"><button data-p="dashboard" class="active" onclick="page('dashboard')"><i>⌂</i>Accueil</button><button data-p="add" onclick="page('add')"><i>＋</i>Ajouter</button><button data-p="resale" onclick="page('resale')"><i>↻</i>Revente</button><button data-p="goals" onclick="page('goals')"><i>◈</i>Objectifs</button></nav>
+<script>
+const K='moneyos_v1';let s=JSON.parse(localStorage.getItem(K)||'{"start":70,"tx":[],"resale":[]}');
+const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
+function total(){return s.start+s.tx.reduce((a,x)=>a+(x.type==='in'?x.amount:-x.amount),0)}
+function save(){localStorage.setItem(K,JSON.stringify(s));render()}
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.p===id));render()}
+function addTx(){let n=document.getElementById('name').value,a=+document.getElementById('amount').value;if(!n||!a)return;s.tx.unshift({name:n,amount:a,type:document.getElementById('type').value,cat:document.getElementById('cat').value,date:new Date().toLocaleDateString('fr-FR')});save();page('dashboard')}
+function addResale(){let n=document.getElementById('rname').value,b=+document.getElementById('rbuy').value,r=+document.getElementById('rsell').value;if(!n||!b||!r)return;s.resale.unshift({name:n,buy:b,sell:r});save();page('resale')}
+function saveStart(){s.start=+document.getElementById('start').value||0;save();page('dashboard')}
+function render(){let t=total();document.getElementById('total').textContent=eur(t);let cap=s.tx.filter(x=>x.cat==='Capital').reduce((a,x)=>a+(x.type==='in'?x.amount:-x.amount),0);let sv=s.tx.filter(x=>x.cat==='Épargne').reduce((a,x)=>a+(x.type==='in'?x.amount:-x.amount),0);document.getElementById('capital').textContent=eur(Math.max(0,cap));document.getElementById('saving').textContent=eur(Math.max(0,sv));document.getElementById('profit').textContent=eur(s.resale.filter(x=>x.done).reduce((a,x)=>a+x.sell-x.buy,0));document.getElementById('goal').textContent=Math.min(100,t/5).toFixed(0)+' %';document.getElementById('bar').style.width=Math.min(100,t/5)+'%';document.getElementById('goaltext').textContent=eur(t)+' / 500 €';document.getElementById('txlist').innerHTML=s.tx.slice(0,6).map(x=>'<div class="tx"><div class="txicon">'+(x.type==='in'?'↗':'↘')+'</div><div class="txmain"><b>'+x.name+'</b><span>'+x.cat+' · '+x.date+'</span></div><div class="amount '+(x.type==='in'?'green':'red')+'">'+(x.type==='in'?'+':'-')+eur(x.amount)+'</div></div>').join('')||'<div class="s">Aucun mouvement pour le moment.</div>';document.getElementById('resales').innerHTML=s.resale.map(x=>'<div class="card" style="margin-top:10px"><b>'+x.name+'</b><div class="s">Achat '+eur(x.buy)+' · Revente cible '+eur(x.sell)+' · Gain potentiel <span class="green">+'+eur(x.sell-x.buy)+'</span></div></div>').join('')}
+render();
+</script></body></html>

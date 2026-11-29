@@ -1,0 +1,9 @@
+{
+  "name": "MoneyOS",
+  "short_name": "MoneyOS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "lang": "fr"
+}
