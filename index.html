@@ -1,79 +1,3122 @@
-<!doctype html>
-<html lang="fr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b10"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.json"><title>MoneyOS</title>
-<style>
-:root{--bg:#090b10;--card:#11151d;--line:#252c39;--text:#f4f6fb;--muted:#8f98aa;--a:#8b7cff;--g:#47d18c;--r:#ff6678}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#090b10,#0d1017);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
-.app{max-width:760px;margin:auto;padding:20px 18px 92px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}.brand{font-size:23px;font-weight:800}.brand span{color:var(--a)}.gear{width:42px;height:42px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:white}
-.hello{color:var(--muted);font-size:14px}.hero{margin-top:7px;padding:22px;border-radius:25px;border:1px solid #293142;background:linear-gradient(135deg,#151b29,#11151d);box-shadow:0 20px 60px #0004}.label{font-size:12px;color:var(--muted)}.balance{font-size:40px;font-weight:800;letter-spacing:-1.7px;margin:6px 0}.green{color:var(--g)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:12px}.mini,.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px}.v{font-size:20px;font-weight:750;margin-top:5px}.s{font-size:11px;color:var(--muted);margin-top:4px}.section{margin-top:24px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.head h2{font-size:17px;margin:0}.link{font-size:12px;color:var(--a)}
-.chart{height:190px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}.chart svg{width:100%;height:100%}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.action{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:left;color:var(--text)}.action b{display:block;margin-bottom:5px}.action span{font-size:11px;color:var(--muted)}
-.tx{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.txicon{width:38px;height:38px;border-radius:13px;background:#171c26;display:grid;place-items:center}.txmain{flex:1}.txmain b{display:block;font-size:14px}.txmain span{font-size:11px;color:var(--muted)}.amount{font-weight:750}.red{color:var(--r)}
-.page{display:none}.page.active{display:block}.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}.field{margin-bottom:13px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;background:#0b0e14;color:var(--text);border:1px solid var(--line);border-radius:13px;padding:12px;outline:none}.primary{width:100%;background:var(--a);color:white;padding:13px;border-radius:14px;font-weight:800}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0b0d10ee;backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:9px max(16px,calc((100vw - 760px)/2));display:grid;grid-template-columns:repeat(4,1fr);z-index:5}.nav button{color:var(--muted);font-size:11px}.nav button.active{color:white}.nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}}
-</style></head>
-<body><div class="app">
-<div class="top"><div class="brand">Money<span>OS</span></div><button class="gear" onclick="page('settings')">⚙️</button></div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<section id="dashboard" class="page active">
-<div class="hello">Bonjour 👋</div>
-<div class="hero"><div class="label">Patrimoine suivi</div><div class="balance" id="total">70,00 €</div><div class="green" id="delta">+0,00 € ce mois</div></div>
-<div class="grid">
-<div class="mini"><div class="label">Capital</div><div class="v" id="capital">0,00 €</div><div class="s">Revente & projets</div></div>
-<div class="mini"><div class="label">Épargne</div><div class="v" id="saving">0,00 €</div><div class="s">Réserve</div></div>
-<div class="mini"><div class="label">Bénéfices</div><div class="v" id="profit">0,00 €</div><div class="s">Revente réalisée</div></div>
-<div class="mini"><div class="label">Objectif</div><div class="v" id="goal">14 %</div><div class="s">vers 500 €</div></div>
+  <meta name="theme-color" content="#09090b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="manifest" href="manifest.json">
+
+  <title>MoneyOS</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181c;
+      --border: #27272d;
+      --text: #f5f5f7;
+      --muted: #8e8e98;
+      --purple: #8b5cf6;
+      --purple-light: #a78bfa;
+      --green: #34d399;
+      --red: #fb7185;
+      --orange: #f59e0b;
+    }
+
+    body {
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        sans-serif;
+
+      background:
+        radial-gradient(
+          circle at top,
+          #18131f 0%,
+          var(--bg) 40%
+        );
+
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px 18px 100px;
+    }
+
+    /* HEADER */
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--purple-light);
+    }
+
+    .icon-button {
+      width: 43px;
+      height: 43px;
+      border-radius: 14px;
+
+      background: var(--surface);
+      border: 1px solid var(--border);
+
+      color: white;
+      font-size: 18px;
+    }
+
+    /* PAGES */
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* HERO */
+
+    .welcome {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(
+          135deg,
+          #171320 0%,
+          #111116 100%
+        );
+
+      border: 1px solid #30283e;
+      border-radius: 25px;
+      padding: 24px;
+
+      box-shadow:
+        0 25px 80px rgba(0,0,0,.25);
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .balance {
+      font-size: clamp(35px, 9vw, 52px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin: 6px 0 10px;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .positive {
+      color: var(--green);
+    }
+
+    .negative {
+      color: var(--red);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 5px;
+    }
+
+    .stat-description {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      margin-top: 25px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 11px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .section-link {
+      color: var(--purple-light);
+      font-size: 12px;
+      background: none;
+      border: none;
+    }
+
+    /* AI */
+
+    .ai-card {
+      background:
+        linear-gradient(
+          135deg,
+          #171326,
+          #111116
+        );
+
+      border: 1px solid #3b315a;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .ai-header {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      margin-bottom: 13px;
+    }
+
+    .ai-icon {
+      width: 37px;
+      height: 37px;
+      border-radius: 12px;
+
+      display: grid;
+      place-items: center;
+
+      background: #2a2142;
+      color: var(--purple-light);
+    }
+
+    .ai-title {
+      font-weight: 800;
+    }
+
+    .ai-subtitle {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .insight {
+      border-top: 1px solid #302b42;
+      padding-top: 12px;
+      margin-top: 12px;
+
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* QUICK ACTIONS */
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .action {
+      text-align: left;
+
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+
+      padding: 16px;
+      color: white;
+    }
+
+    .action-title {
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .action-description {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* CARD */
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    /* TRANSACTIONS */
+
+    .transaction {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .transaction:last-child {
+      border-bottom: none;
+    }
+
+    .transaction-icon {
+      width: 40px;
+      height: 40px;
+
+      border-radius: 13px;
+
+      display: grid;
+      place-items: center;
+
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .transaction-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .transaction-name {
+      font-size: 14px;
+      font-weight: 700;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .transaction-info {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .transaction-amount {
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* FORMS */
+
+    .form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+
+      background: #0c0c0f;
+      color: white;
+
+      border: 1px solid var(--border);
+      border-radius: 13px;
+
+      padding: 12px;
+
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--purple);
+    }
+
+    .primary-button {
+      width: 100%;
+
+      border: none;
+      border-radius: 14px;
+
+      padding: 13px;
+
+      background: var(--purple);
+      color: white;
+
+      font-weight: 800;
+    }
+
+    .secondary-button {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+
+      background: var(--surface-2);
+      color: white;
+
+      padding: 10px 13px;
+      font-weight: 700;
+    }
+
+    /* GOALS */
+
+    .goal {
+      margin-top: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 16px;
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .goal-name {
+      font-weight: 800;
+    }
+
+    .goal-info {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .progress {
+      height: 9px;
+      background: #292932;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 13px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background:
+        linear-gradient(
+          90deg,
+          var(--purple),
+          var(--purple-light)
+        );
+
+      border-radius: inherit;
+    }
+
+    /* ANALYTICS */
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .analytics-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+    }
+
+    .analytics-number {
+      font-size: 20px;
+      font-weight: 850;
+      margin-top: 5px;
+    }
+
+    /* EMPTY */
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 20px 5px;
+      font-size: 12px;
+    }
+
+    /* NAVIGATION */
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      height: 72px;
+
+      background: rgba(10,10,13,.92);
+      backdrop-filter: blur(20px);
+
+      border-top: 1px solid var(--border);
+
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+
+      z-index: 20;
+    }
+
+    .nav-button {
+      border: none;
+      background: transparent;
+
+      color: var(--muted);
+
+      font-size: 10px;
+    }
+
+    .nav-button.active {
+      color: white;
+    }
+
+    .nav-icon {
+      display: block;
+      font-size: 19px;
+      margin-bottom: 3px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (min-width: 650px) {
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .actions {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .analytics-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="logo">
+      Money<span>OS</span>
+    </div>
+
+    <button
+      class="icon-button"
+      onclick="showPage('settings')"
+      aria-label="Réglages">
+      ⚙️
+    </button>
+  </header>
+
+
+  <!-- ==================== -->
+  <!-- DASHBOARD -->
+  <!-- ==================== -->
+
+  <main id="dashboard" class="page active">
+
+    <div class="welcome">
+      Bonjour 👋
+    </div>
+
+    <section class="hero">
+
+      <div class="label">
+        Patrimoine actuel
+      </div>
+
+      <div
+        class="balance"
+        id="totalBalance">
+        0,00 €
+      </div>
+
+      <div class="hero-bottom">
+
+        <div
+          id="monthlyBalance"
+          class="positive">
+          +0,00 € ce mois
+        </div>
+
+        <div class="muted">
+          MoneyOS
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+      <div class="stat">
+        <div class="label">
+          Revenus
+        </div>
+
+        <div
+          id="incomeValue"
+          class="stat-value positive">
+          0,00 €
+        </div>
+
+        <div class="stat-description">
+          Ce mois
+        </div>
+      </div>
+
+
+      <div class="stat">
+        <div class="label">
+          Dépenses
+        </div>
+
+        <div
+          id="expenseValue"
+          class="stat-value negative">
+          0,00 €
+        </div>
+
+        <div class="stat-description">
+          Ce mois
+        </div>
+      </div>
+
+
+      <div class="stat">
+        <div class="label">
+          Épargne
+        </div>
+
+        <div
+          id="savingValue"
+          class="stat-value">
+          0,00 €
+        </div>
+
+        <div class="stat-description">
+          Enregistrée
+        </div>
+      </div>
+
+
+      <div class="stat">
+        <div class="label">
+          Taux d'épargne
+        </div>
+
+        <div
+          id="savingRate"
+          class="stat-value">
+          0 %
+        </div>
+
+        <div class="stat-description">
+          Ce mois
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- AI -->
+
+    <section class="section">
+
+      <div class="section-header">
+
+        <div class="section-title">
+          MoneyOS Intelligence
+        </div>
+
+        <div class="section-link">
+          LOCAL AI
+        </div>
+
+      </div>
+
+
+      <div class="ai-card">
+
+        <div class="ai-header">
+
+          <div class="ai-icon">
+            ✦
+          </div>
+
+          <div>
+
+            <div class="ai-title">
+              Analyse financière
+            </div>
+
+            <div class="ai-subtitle">
+              Analyse automatique de tes données
+            </div>
+
+          </div>
+
+        </div>
+
+        <div id="aiInsights"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ACTIONS -->
+
+    <section class="section">
+
+      <div class="section-header">
+
+        <div class="section-title">
+          Actions rapides
+        </div>
+
+      </div>
+
+
+      <div class="actions">
+
+        <button
+          class="action"
+          onclick="showPage('add')">
+
+          <div class="action-title">
+            ＋ Transaction
+          </div>
+
+          <div class="action-description">
+            Ajouter une entrée ou sortie
+          </div>
+
+        </button>
+
+
+        <button
+          class="action"
+          onclick="showPage('budget')">
+
+          <div class="action-title">
+            ◫ Budget
+          </div>
+
+          <div class="action-description">
+            Gérer tes limites
+          </div>
+
+        </button>
+
+
+        <button
+          class="action"
+          onclick="showPage('goals')">
+
+          <div class="action-title">
+            🎯 Objectif
+          </div>
+
+          <div class="action-description">
+            Construire ton capital
+          </div>
+
+        </button>
+
+
+        <button
+          class="action"
+          onclick="showPage('analytics')">
+
+          <div class="action-title">
+            ◉ Analyse
+          </div>
+
+          <div class="action-description">
+            Comprendre tes finances
+          </div>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- TRANSACTIONS -->
+
+    <section class="section">
+
+      <div class="section-header">
+
+        <div class="section-title">
+          Derniers mouvements
+        </div>
+
+        <button
+          class="section-link"
+          onclick="showPage('transactions')">
+          Tout voir
+        </button>
+
+      </div>
+
+
+      <div
+        class="card"
+        id="recentTransactions">
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==================== -->
+  <!-- TRANSACTIONS -->
+  <!-- ==================== -->
+
+  <section
+    id="transactions"
+    class="page">
+
+    <div class="section-header">
+
+      <div class="section-title">
+        Transactions
+      </div>
+
+      <button
+        class="secondary-button"
+        onclick="showPage('add')">
+        ＋ Ajouter
+      </button>
+
+    </div>
+
+    <div
+      class="card"
+      id="allTransactions">
+    </div>
+
+  </section>
+
+
+  <!-- ==================== -->
+  <!-- ADD -->
+  <!-- ==================== -->
+
+  <section
+    id="add"
+    class="page">
+
+    <div class="section-header">
+
+      <div class="section-title">
+        Nouvelle transaction
+      </div>
+
+    </div>
+
+
+    <div class="form">
+
+      <div class="field">
+
+        <label>
+          Libellé
+        </label>
+
+        <input
+          id="transactionName"
+          type="text"
+          placeholder="Ex. Vente manga">
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
+          Montant
+        </label>
+
+        <input
+          id="transactionAmount"
+          type="number"
+          min="0"
+          step="0.01"
+          placeholder="0.00">
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
+          Type
+        </label>
+
+        <select id="transactionType">
+
+          <option value="income">
+            Entrée
+          </option>
+
+          <option value="expense">
+            Sortie
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
+          Catégorie
+        </label>
+
+        <select id="transactionCategory">
+
+          <option value="Revenus">
+            Revenus
+          </option>
+
+          <option value="Épargne">
+            Épargne
+          </option>
+
+          <option value="Capital">
+            Capital
+          </option>
+
+          <option value="Alimentation">
+            Alimentation
+          </option>
+
+          <option value="Transport">
+            Transport
+          </option>
+
+          <option value="Loisirs">
+            Loisirs
+          </option>
+
+          <option value="Shopping">
+            Shopping
+          </option>
+
+          <option value="Projet">
+            Projet
+          </option>
+
+          <option value="Autre">
+            Autre
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
+          Date
+        </label>
+
+        <input
+          id="transactionDate"
+          type="date">
+
+      </div>
+
+
+      <button
+        class="primary-button"
+        onclick="addTransaction()">
+
+        Enregistrer
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================== -->
+  <!-- BUDGET -->
+  <!-- ==================== -->
+
+  <section
+    id="budget"
+    class="page">
+
+    <div class="section-header">
+
+      <div class="section-title">
+        Budgets
+      </div>
+
+    </div>
+
+
+    <div class="form">
+
+      <div class="field">
+
+        <label>
+          Catégorie
+        </label>
+
+        <select id="budgetCategory">
+
+          <option>
+            Alimentation
+          </option>
+
+          <option>
+            Transport
+          </option>
+
+          <option>
+            Loisirs
+          </option>
+
+          <option>
+            Shopping
+          </option>
+
+          <option>
+            Projet
+          </option>
+
+          <option>
+            Autre
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
+          Limite mensuelle
+        </label>
+
+        <input
+          id="budgetAmount"
+          type="number"
+          min="0"
+          step="0.01"
+          placeholder="100">
+
+      </div>
+
+
+      <button
+        class="primary-button"
+        onclick="saveBudget()">
+
+        Enregistrer le budget
+
+      </button>
+
+    </div>
+
+
+    <div
+      id="budgetList"
+      class="section">
+    </div>
+
+  </section>
+
+
+  <!-- ==================== -->
+  <!-- GOALS -->
+  <!-- ==================== -->
+
+  <section
+    id="goals"
+    class="page">
+
+    <div class="section-header">
+
+      <div class="section-title">
+        Objectifs
+      </div>
+
+    </div>
+
+
+    <div class="form">
+
+      <div class="field">
+
+        <label>
+          Nom de l'objectif
+        </label>
+
+        <input
+          id="goalName"
+          type="text"
+          placeholder="Ex. PC">
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
+          Montant cible
+        </label>
+
+        <input
+          id="goalTarget"
+          type="number"
+          min="1"
+          step="0.01"
+          placeholder="2000">
+
+      </div>
+
+
+      <button
+        class="primary-button"
+        onclick="addGoal()">
+
+        Ajouter l'objectif
+
+      </button>
+
+    </div>
+
+
+    <div
+      id="goalList"
+      class="section">
+    </div>
+
+  </section>
+
+
+  <!-- ==================== -->
+  <!-- ANALYTICS -->
+  <!-- ==================== -->
+
+  <section
+    id="analytics"
+    class="page">
+
+    <div class="section-header">
+
+      <div class="section-title">
+        Analytics
+      </div>
+
+    </div>
+
+
+    <div
+      class="analytics-grid"
+      id="analyticsStats">
+    </div>
+
+
+    <div class="section">
+
+      <div class="section-header">
+
+        <div class="section-title">
+          Dépenses par catégorie
+        </div>
+
+      </div>
+
+
+      <div
+        class="card"
+        id="categoryAnalytics">
+      </div>
+
+    </div>
+
+
+    <div class="section">
+
+      <div class="section-header">
+
+        <div class="section-title">
+          Projection
+        </div>
+
+      </div>
+
+
+      <div
+        class="card"
+        id="forecast">
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================== -->
+  <!-- SETTINGS -->
+  <!-- ==================== -->
+
+  <section
+    id="settings"
+    class="page">
+
+    <div class="section-header">
+
+      <div class="section-title">
+        Réglages
+      </div>
+
+    </div>
+
+
+    <div class="form">
+
+      <div class="field">
+
+        <label>
+          Solde initial
+        </label>
+
+        <input
+          id="initialBalance"
+          type="number"
+          step="0.01">
+
+      </div>
+
+
+      <button
+        class="primary-button"
+        onclick="saveInitialBalance()">
+
+        Enregistrer
+
+      </button>
+
+
+      <div
+        class="section"
+        style="display:flex;gap:10px">
+
+        <button
+          class="secondary-button"
+          onclick="exportData()">
+          Exporter les données
+        </button>
+
+        <button
+          class="secondary-button"
+          onclick="resetData()">
+          Réinitialiser
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="section">
+
+      <div class="card">
+
+        <div class="label">
+          MoneyOS V2.1
+        </div>
+
+        <div
+          class="muted"
+          style="font-size:12px;margin-top:8px;line-height:1.5">
+
+          Tes données sont actuellement stockées
+          localement dans ton navigateur.
+
+          Aucun compte bancaire n'est connecté.
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
 </div>
-<div class="section"><div class="head"><h2>Évolution du capital</h2><span class="link">12 mois</span></div>
-<div class="chart"><svg viewBox="0 0 600 180" preserveAspectRatio="none">
-<path d="M0 148 C70 145 80 135 135 139 S205 115 260 126 S320 90 375 105 S440 64 490 78 S545 35 600 44" fill="none" stroke="#8b7cff" stroke-width="4"/>
-<path d="M0 148 C70 145 80 135 135 139 S205 115 260 126 S320 90 375 105 S440 64 490 78 S545 35 600 44 L600 180 L0 180Z" fill="#8b7cff" opacity=".10"/>
-<g stroke="#252c39"><line x1="0" y1="150" x2="600" y2="150"/><line x1="0" y1="100" x2="600" y2="100"/><line x1="0" y1="50" x2="600" y2="50"/></g></svg></div></div>
-<div class="section"><div class="head"><h2>Actions rapides</h2></div><div class="actions">
-<button class="action" onclick="page('add')"><b>＋ Transaction</b><span>Entrée ou sortie</span></button>
-<button class="action" onclick="page('resale')"><b>↻ Revente</b><span>Suivre un objet</span></button>
-<button class="action" onclick="page('goals')"><b>🎯 Objectifs</b><span>Suivre tes paliers</span></button>
-<button class="action" onclick="page('projects')"><b>🚀 Projet</b><span>Business & idées</span></button>
-</div></div>
-<div class="section"><div class="head"><h2>Derniers mouvements</h2></div><div id="txlist"></div></div>
-</section>
 
-<section id="add" class="page"><div class="head"><h2>Nouvelle transaction</h2></div><div class="form">
-<div class="field"><label>Libellé</label><input id="name" placeholder="Ex. Vente manga"></div>
-<div class="field"><label>Montant (€)</label><input id="amount" type="number" step=".01"></div>
-<div class="field"><label>Type</label><select id="type"><option value="in">Entrée</option><option value="out">Sortie</option></select></div>
-<div class="field"><label>Catégorie</label><select id="cat"><option>Capital</option><option>Épargne</option><option>Plaisir</option><option>Cadeaux</option><option>Projet</option><option>Autre</option></select></div>
-<button class="primary" onclick="addTx()">Enregistrer</button></div></section>
 
-<section id="resale" class="page"><div class="head"><h2>Achat-Revente</h2></div><div class="form">
-<div class="field"><label>Objet</label><input id="rname" placeholder="Ex. Pokémon / sneakers"></div>
-<div class="field"><label>Prix d'achat (€)</label><input id="rbuy" type="number" step=".01"></div>
-<div class="field"><label>Prix de revente visé (€)</label><input id="rsell" type="number" step=".01"></div>
-<button class="primary" onclick="addResale()">Ajouter</button></div><div id="resales" class="section"></div></section>
+<!-- ==================== -->
+<!-- NAVIGATION -->
+<!-- ==================== -->
 
-<section id="goals" class="page"><div class="head"><h2>Objectifs</h2></div><div class="card"><div class="label">Premier palier</div><div class="v">500 €</div><div style="height:10px;background:#252c39;border-radius:99px;margin-top:14px;overflow:hidden"><div id="bar" style="height:100%;background:#8b7cff;width:14%"></div></div><div id="goaltext" class="s">70 / 500 €</div></div>
-<div class="grid"><div class="mini"><div class="label">Palier 2</div><div class="v">2 000 €</div><div class="s">Plusieurs moteurs</div></div><div class="mini"><div class="label">Palier 3</div><div class="v">10 000 €</div><div class="s">Capital structuré</div></div></div></section>
+<nav class="bottom-nav">
 
-<section id="projects" class="page"><div class="head"><h2>Projets & Business</h2></div><div class="card">
-<div class="tx"><div class="txicon">♻️</div><div class="txmain"><b>Achat-Revente</b><span>Capital actif</span></div></div>
-<div class="tx"><div class="txicon">💻</div><div class="txmain"><b>Services / IA</b><span>À développer</span></div></div>
-<div class="tx"><div class="txicon">📱</div><div class="txmain"><b>MoneyOS</b><span>Application personnelle</span></div></div>
-</div></section>
+  <button
+    class="nav-button active"
+    data-page="dashboard"
+    onclick="showPage('dashboard')">
 
-<section id="settings" class="page"><div class="head"><h2>Réglages</h2></div><div class="form"><div class="field"><label>Solde de départ</label><input id="start" type="number" value="70"></div><button class="primary" onclick="saveStart()">Enregistrer</button></div></section>
-</div>
-<nav class="nav"><button data-p="dashboard" class="active" onclick="page('dashboard')"><i>⌂</i>Accueil</button><button data-p="add" onclick="page('add')"><i>＋</i>Ajouter</button><button data-p="resale" onclick="page('resale')"><i>↻</i>Revente</button><button data-p="goals" onclick="page('goals')"><i>◈</i>Objectifs</button></nav>
+    <span class="nav-icon">
+      ⌂
+    </span>
+
+    Accueil
+
+  </button>
+
+
+  <button
+    class="nav-button"
+    data-page="transactions"
+    onclick="showPage('transactions')">
+
+    <span class="nav-icon">
+      ↕
+    </span>
+
+    Transactions
+
+  </button>
+
+
+  <button
+    class="nav-button"
+    data-page="budget"
+    onclick="showPage('budget')">
+
+    <span class="nav-icon">
+      ◫
+    </span>
+
+    Budget
+
+  </button>
+
+
+  <button
+    class="nav-button"
+    data-page="analytics"
+    onclick="showPage('analytics')">
+
+    <span class="nav-icon">
+      ◉
+    </span>
+
+    Analyse
+
+  </button>
+
+
+  <button
+    class="nav-button"
+    data-page="goals"
+    onclick="showPage('goals')">
+
+    <span class="nav-icon">
+      🎯
+    </span>
+
+    Objectifs
+
+  </button>
+
+</nav>
+
+
 <script>
-const K='moneyos_v1';let s=JSON.parse(localStorage.getItem(K)||'{"start":70,"tx":[],"resale":[]}');
-const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
-function total(){return s.start+s.tx.reduce((a,x)=>a+(x.type==='in'?x.amount:-x.amount),0)}
-function save(){localStorage.setItem(K,JSON.stringify(s));render()}
-function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.p===id));render()}
-function addTx(){let n=document.getElementById('name').value,a=+document.getElementById('amount').value;if(!n||!a)return;s.tx.unshift({name:n,amount:a,type:document.getElementById('type').value,cat:document.getElementById('cat').value,date:new Date().toLocaleDateString('fr-FR')});save();page('dashboard')}
-function addResale(){let n=document.getElementById('rname').value,b=+document.getElementById('rbuy').value,r=+document.getElementById('rsell').value;if(!n||!b||!r)return;s.resale.unshift({name:n,buy:b,sell:r});save();page('resale')}
-function saveStart(){s.start=+document.getElementById('start').value||0;save();page('dashboard')}
-function render(){let t=total();document.getElementById('total').textContent=eur(t);let cap=s.tx.filter(x=>x.cat==='Capital').reduce((a,x)=>a+(x.type==='in'?x.amount:-x.amount),0);let sv=s.tx.filter(x=>x.cat==='Épargne').reduce((a,x)=>a+(x.type==='in'?x.amount:-x.amount),0);document.getElementById('capital').textContent=eur(Math.max(0,cap));document.getElementById('saving').textContent=eur(Math.max(0,sv));document.getElementById('profit').textContent=eur(s.resale.filter(x=>x.done).reduce((a,x)=>a+x.sell-x.buy,0));document.getElementById('goal').textContent=Math.min(100,t/5).toFixed(0)+' %';document.getElementById('bar').style.width=Math.min(100,t/5)+'%';document.getElementById('goaltext').textContent=eur(t)+' / 500 €';document.getElementById('txlist').innerHTML=s.tx.slice(0,6).map(x=>'<div class="tx"><div class="txicon">'+(x.type==='in'?'↗':'↘')+'</div><div class="txmain"><b>'+x.name+'</b><span>'+x.cat+' · '+x.date+'</span></div><div class="amount '+(x.type==='in'?'green':'red')+'">'+(x.type==='in'?'+':'-')+eur(x.amount)+'</div></div>').join('')||'<div class="s">Aucun mouvement pour le moment.</div>';document.getElementById('resales').innerHTML=s.resale.map(x=>'<div class="card" style="margin-top:10px"><b>'+x.name+'</b><div class="s">Achat '+eur(x.buy)+' · Revente cible '+eur(x.sell)+' · Gain potentiel <span class="green">+'+eur(x.sell-x.buy)+'</span></div></div>').join('')}
-render();
-</script></body></html>
+
+const STORAGE_KEY = "moneyOS_data_v21";
+
+
+let state = {
+
+  initialBalance: 0,
+
+  transactions: [],
+
+  budgets: [],
+
+  goals: []
+
+};
+
+
+/* ==========================
+   STORAGE
+========================== */
+
+
+function loadData() {
+
+  const saved =
+    localStorage.getItem(STORAGE_KEY);
+
+  if (!saved) {
+    return;
+  }
+
+  try {
+
+    const parsed =
+      JSON.parse(saved);
+
+    state = {
+      ...state,
+      ...parsed
+    };
+
+  } catch (error) {
+
+    console.error(
+      "Impossible de charger les données",
+      error
+    );
+
+  }
+
+}
+
+
+function saveData() {
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(state)
+  );
+
+}
+
+
+/* ==========================
+   HELPERS
+========================== */
+
+
+function money(value) {
+
+  return new Intl.NumberFormat(
+    "fr-FR",
+    {
+      style: "currency",
+      currency: "EUR"
+    }
+  ).format(value || 0);
+
+}
+
+
+function today() {
+
+  return new Date()
+    .toISOString()
+    .split("T")[0];
+
+}
+
+
+function currentMonthTransactions() {
+
+  const now =
+    new Date();
+
+  return state.transactions.filter(
+    transaction => {
+
+      const date =
+        new Date(
+          transaction.date + "T12:00:00"
+        );
+
+      return (
+        date.getMonth() === now.getMonth() &&
+        date.getFullYear() === now.getFullYear()
+      );
+
+    }
+  );
+
+}
+
+
+function totalBalance() {
+
+  let balance =
+    Number(state.initialBalance) || 0;
+
+  state.transactions.forEach(
+    transaction => {
+
+      if (
+        transaction.type === "income"
+      ) {
+
+        balance +=
+          Number(transaction.amount);
+
+      } else {
+
+        balance -=
+          Number(transaction.amount);
+
+      }
+
+    }
+  );
+
+  return balance;
+
+}
+
+
+function monthlyIncome() {
+
+  return currentMonthTransactions()
+    .filter(
+      t => t.type === "income"
+    )
+    .reduce(
+      (sum, t) =>
+        sum + Number(t.amount),
+      0
+    );
+
+}
+
+
+function monthlyExpenses() {
+
+  return currentMonthTransactions()
+    .filter(
+      t => t.type === "expense"
+    )
+    .reduce(
+      (sum, t) =>
+        sum + Number(t.amount),
+      0
+    );
+
+}
+
+
+function monthlySavings() {
+
+  return currentMonthTransactions()
+    .filter(
+      t =>
+        t.type === "income" &&
+        t.category === "Épargne"
+    )
+    .reduce(
+      (sum, t) =>
+        sum + Number(t.amount),
+      0
+    );
+
+}
+
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+
+function showPage(pageId) {
+
+  document
+    .querySelectorAll(".page")
+    .forEach(page => {
+
+      page.classList.remove(
+        "active"
+      );
+
+    });
+
+
+  const target =
+    document.getElementById(pageId);
+
+  if (target) {
+
+    target.classList.add(
+      "active"
+    );
+
+  }
+
+
+  document
+    .querySelectorAll(".nav-button")
+    .forEach(button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.page === pageId
+      );
+
+    });
+
+
+  renderAll();
+
+}
+
+
+/* ==========================
+   TRANSACTIONS
+========================== */
+
+
+function addTransaction() {
+
+  const name =
+    document
+      .getElementById(
+        "transactionName"
+      )
+      .value
+      .trim();
+
+
+  const amount =
+    Number(
+      document
+        .getElementById(
+          "transactionAmount"
+        )
+        .value
+    );
+
+
+  const type =
+    document
+      .getElementById(
+        "transactionType"
+      )
+      .value;
+
+
+  const category =
+    document
+      .getElementById(
+        "transactionCategory"
+      )
+      .value;
+
+
+  const date =
+    document
+      .getElementById(
+        "transactionDate"
+      )
+      .value ||
+    today();
+
+
+  if (!name || amount <= 0) {
+
+    alert(
+      "Renseigne un nom et un montant."
+    );
+
+    return;
+
+  }
+
+
+  state.transactions.unshift({
+
+    id:
+      Date.now(),
+
+    name,
+
+    amount,
+
+    type,
+
+    category,
+
+    date
+
+  });
+
+
+  saveData();
+
+  document.getElementById(
+    "transactionName"
+  ).value = "";
+
+  document.getElementById(
+    "transactionAmount"
+  ).value = "";
+
+
+  renderAll();
+
+  showPage(
+    "transactions"
+  );
+
+}
+
+
+function deleteTransaction(id) {
+
+  state.transactions =
+    state.transactions.filter(
+      transaction =>
+        transaction.id !== id
+    );
+
+  saveData();
+
+  renderAll();
+
+}
+
+
+/* ==========================
+   BUDGETS
+========================== */
+
+
+function saveBudget() {
+
+  const category =
+    document
+      .getElementById(
+        "budgetCategory"
+      )
+      .value;
+
+
+  const amount =
+    Number(
+      document
+        .getElementById(
+          "budgetAmount"
+        )
+        .value
+    );
+
+
+  if (amount <= 0) {
+
+    alert(
+      "Renseigne un montant."
+    );
+
+    return;
+
+  }
+
+
+  const existing =
+    state.budgets.find(
+      budget =>
+        budget.category === category
+    );
+
+
+  if (existing) {
+
+    existing.amount =
+      amount;
+
+  } else {
+
+    state.budgets.push({
+
+      category,
+
+      amount
+
+    });
+
+  }
+
+
+  saveData();
+
+  renderAll();
+
+}
+
+
+/* ==========================
+   GOALS
+========================== */
+
+
+function addGoal() {
+
+  const name =
+    document
+      .getElementById(
+        "goalName"
+      )
+      .value
+      .trim();
+
+
+  const target =
+    Number(
+      document
+        .getElementById(
+          "goalTarget"
+        )
+        .value
+    );
+
+
+  if (!name || target <= 0) {
+
+    alert(
+      "Renseigne un nom et une cible."
+    );
+
+    return;
+
+  }
+
+
+  state.goals.push({
+
+    id:
+      Date.now(),
+
+    name,
+
+    target
+
+  });
+
+
+  saveData();
+
+  document.getElementById(
+    "goalName"
+  ).value = "";
+
+  document.getElementById(
+    "goalTarget"
+  ).value = "";
+
+
+  renderAll();
+
+}
+
+
+function deleteGoal(id) {
+
+  state.goals =
+    state.goals.filter(
+      goal =>
+        goal.id !== id
+    );
+
+  saveData();
+
+  renderAll();
+
+}
+
+
+/* ==========================
+   AI
+========================== */
+
+
+function generateInsights() {
+
+  const income =
+    monthlyIncome();
+
+  const expenses =
+    monthlyExpenses();
+
+  const savings =
+    monthlySavings();
+
+
+  const insights = [];
+
+
+  if (
+    income === 0 &&
+    expenses === 0
+  ) {
+
+    insights.push(
+      "Ajoute quelques transactions pour que MoneyOS puisse commencer à analyser ta situation."
+    );
+
+  } else {
+
+    if (
+      expenses > income &&
+      income > 0
+    ) {
+
+      insights.push(
+        `⚠️ Tes dépenses dépassent tes revenus de ${money(expenses - income)} ce mois-ci.`
+      );
+
+    }
+
+
+    if (
+      income > expenses
+    ) {
+
+      insights.push(
+        `💰 Après tes dépenses, il te reste ${money(income - expenses)} sur les revenus enregistrés ce mois-ci.`
+      );
+
+    }
+
+
+    if (
+      income > 0
+    ) {
+
+      const rate =
+        (
+          savings / income
+        ) * 100;
+
+      insights.push(
+        `📊 Ton taux d'épargne enregistré est actuellement de ${rate.toFixed(0)} %.`
+      );
+
+    }
+
+
+    const categories = {};
+
+
+    currentMonthTransactions()
+      .filter(
+        t =>
+          t.type === "expense"
+      )
+      .forEach(
+        t => {
+
+          categories[t.category] =
+            (
+              categories[t.category] ||
+              0
+            ) +
+            Number(t.amount);
+
+        }
+      );
+
+
+    const biggest =
+      Object.entries(
+        categories
+      )
+        .sort(
+          (a,b) =>
+            b[1] - a[1]
+        )[0];
+
+
+    if (biggest) {
+
+      insights.push(
+        `🔎 Ta principale catégorie de dépenses est « ${biggest[0]} » avec ${money(biggest[1])}.`
+      );
+
+    }
+
+
+    if (
+      state.goals.length > 0
+    ) {
+
+      const goal =
+        state.goals[0];
+
+
+      const balance =
+        totalBalance();
+
+
+      const progress =
+        Math.max(
+          0,
+          Math.min(
+            100,
+            (balance / goal.target) * 100
+          )
+        );
+
+
+      insights.push(
+        `🎯 Ton objectif « ${goal.name} » est actuellement à ${progress.toFixed(0)} % de sa cible.`
+      );
+
+    }
+
+  }
+
+
+  document.getElementById(
+    "aiInsights"
+  ).innerHTML =
+    insights
+      .map(
+        text =>
+          `<div class="insight">${text}</div>`
+      )
+      .join("");
+
+}
+
+
+/* ==========================
+   RENDER TRANSACTIONS
+========================== */
+
+
+function transactionHTML(
+  transaction,
+  deleteButton = false
+) {
+
+  const isIncome =
+    transaction.type === "income";
+
+
+  const sign =
+    isIncome
+      ? "+"
+      : "-";
+
+
+  const color =
+    isIncome
+      ? "positive"
+      : "negative";
+
+
+  return `
+
+    <div class="transaction">
+
+      <div class="transaction-icon">
+
+        ${
+          isIncome
+            ? "↗️"
+            : "↘️"
+        }
+
+      </div>
+
+
+      <div class="transaction-main">
+
+        <div class="transaction-name">
+
+          ${escapeHTML(
+            transaction.name
+          )}
+
+        </div>
+
+
+        <div class="transaction-info">
+
+          ${escapeHTML(
+            transaction.category
+          )}
+
+          ·
+
+          ${formatDate(
+            transaction.date
+          )}
+
+        </div>
+
+      </div>
+
+
+      <div
+        class="transaction-amount ${color}">
+
+        ${sign}${money(
+          transaction.amount
+        )}
+
+      </div>
+
+
+      ${
+        deleteButton
+          ? `
+            <button
+              class="icon-button"
+              style="
+                width:34px;
+                height:34px;
+              "
+              onclick="deleteTransaction(${transaction.id})">
+
+              ×
+
+            </button>
+          `
+          : ""
+      }
+
+    </div>
+
+  `;
+
+}
+
+
+/* ==========================
+   RENDER BUDGETS
+========================== */
+
+
+function renderBudgets() {
+
+  const container =
+    document.getElementById(
+      "budgetList"
+    );
+
+
+  if (
+    state.budgets.length === 0
+  ) {
+
+    container.innerHTML =
+      `
+        <div class="card empty">
+          Aucun budget configuré.
+        </div>
+      `;
+
+    return;
+
+  }
+
+
+  container.innerHTML =
+    state.budgets
+      .map(
+        budget => {
+
+          const spent =
+            currentMonthTransactions()
+              .filter(
+                transaction =>
+                  transaction.type === "expense" &&
+                  transaction.category ===
+                    budget.category
+              )
+              .reduce(
+                (sum, transaction) =>
+                  sum +
+                  Number(
+                    transaction.amount
+                  ),
+                0
+              );
+
+
+          const percentage =
+            Math.min(
+              100,
+              (
+                spent /
+                budget.amount
+              ) * 100
+            );
+
+
+          return `
+
+            <div class="goal">
+
+              <div class="goal-top">
+
+                <div>
+
+                  <div class="goal-name">
+                    ${escapeHTML(
+                      budget.category
+                    )}
+                  </div>
+
+                  <div class="goal-info">
+
+                    ${money(spent)}
+                    /
+                    ${money(
+                      budget.amount
+                    )}
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <div class="progress">
+
+                <div
+                  class="progress-bar"
+                  style="
+                    width:${percentage}%;
+                  ">
+                </div>
+
+              </div>
+
+
+              <div class="goal-info">
+
+                ${percentage.toFixed(0)}
+                % utilisé
+
+              </div>
+
+            </div>
+
+          `;
+
+        }
+      )
+      .join("");
+
+}
+
+
+/* ==========================
+   RENDER GOALS
+========================== */
+
+
+function renderGoals() {
+
+  const container =
+    document.getElementById(
+      "goalList"
+    );
+
+
+  if (
+    state.goals.length === 0
+  ) {
+
+    container.innerHTML =
+      `
+        <div class="card empty">
+
+          Aucun objectif.
+
+          Crée ton premier objectif
+          financier.
+
+        </div>
+      `;
+
+    return;
+
+  }
+
+
+  const balance =
+    totalBalance();
+
+
+  container.innerHTML =
+    state.goals
+      .map(
+        goal => {
+
+          const percentage =
+            Math.max(
+              0,
+              Math.min(
+                100,
+                (
+                  balance /
+                  goal.target
+                ) * 100
+              )
+            );
+
+
+          return `
+
+            <div class="goal">
+
+              <div class="goal-top">
+
+                <div>
+
+                  <div class="goal-name">
+
+                    ${escapeHTML(
+                      goal.name
+                    )}
+
+                  </div>
+
+
+                  <div class="goal-info">
+
+                    ${money(balance)}
+
+                    /
+
+                    ${money(
+                      goal.target
+                    )}
+
+                  </div>
+
+                </div>
+
+
+                <button
+                  class="secondary-button"
+                  onclick="deleteGoal(${goal.id})">
+
+                  ×
+
+                </button>
+
+              </div>
+
+
+              <div class="progress">
+
+                <div
+                  class="progress-bar"
+                  style="
+                    width:${percentage}%;
+                  ">
+                </div>
+
+              </div>
+
+
+              <div class="goal-info">
+
+                ${percentage.toFixed(0)}
+                % atteint
+
+              </div>
+
+            </div>
+
+          `;
+
+        }
+      )
+      .join("");
+
+}
+
+
+/* ==========================
+   ANALYTICS
+========================== */
+
+
+function renderAnalytics() {
+
+  const income =
+    monthlyIncome();
+
+  const expenses =
+    monthlyExpenses();
+
+  const savings =
+    monthlySavings();
+
+
+  const rate =
+    income > 0
+      ? (
+          savings /
+          income
+        ) * 100
+      : 0;
+
+
+  document.getElementById(
+    "analyticsStats"
+  ).innerHTML = `
+
+    <div class="analytics-card">
+
+      <div class="label">
+        Patrimoine
+      </div>
+
+      <div class="analytics-number">
+        ${money(
+          totalBalance()
+        )}
+      </div>
+
+    </div>
+
+
+    <div class="analytics-card">
+
+      <div class="label">
+        Revenus
+      </div>
+
+      <div class="analytics-number positive">
+        ${money(income)}
+      </div>
+
+    </div>
+
+
+    <div class="analytics-card">
+
+      <div class="label">
+        Dépenses
+      </div>
+
+      <div class="analytics-number negative">
+        ${money(expenses)}
+      </div>
+
+    </div>
+
+
+    <div class="analytics-card">
+
+      <div class="label">
+        Taux d'épargne
+      </div>
+
+      <div class="analytics-number">
+        ${rate.toFixed(0)} %
+      </div>
+
+    </div>
+
+  `;
+
+
+  renderCategoryAnalytics(
+    expenses
+  );
+
+
+  renderForecast();
+
+}
+
+
+/* ==========================
+   CATEGORY ANALYTICS
+========================== */
+
+
+function renderCategoryAnalytics(
+  totalExpenses
+) {
+
+  const categories = {};
+
+
+  currentMonthTransactions()
+    .filter(
+      t =>
+        t.type === "expense"
+    )
+    .forEach(
+      t => {
+
+        categories[t.category] =
+          (
+            categories[t.category] ||
+            0
+          ) +
+          Number(t.amount);
+
+      }
+    );
+
+
+  const entries =
+    Object.entries(
+      categories
+    )
+      .sort(
+        (a,b) =>
+          b[1] - a[1]
+      );
+
+
+  const container =
+    document.getElementById(
+      "categoryAnalytics"
+    );
+
+
+  if (
+    entries.length === 0
+  ) {
+
+    container.innerHTML =
+      `
+        <div class="empty">
+          Pas encore assez de données.
+        </div>
+      `;
+
+    return;
+
+  }
+
+
+  container.innerHTML =
+    entries
+      .map(
+        ([category, amount]) => {
+
+          const percentage =
+            totalExpenses > 0
+              ? (
+                  amount /
+                  totalExpenses
+                ) * 100
+              : 0;
+
+
+          return `
+
+            <div class="transaction">
+
+              <div
+                class="transaction-main">
+
+                <div
+                  class="transaction-name">
+
+                  ${escapeHTML(
+                    category
+                  )}
+
+                </div>
+
+                <div
+                  class="transaction-info">
+
+                  ${percentage.toFixed(0)}
+                  % des dépenses
+
+                </div>
+
+              </div>
+
+
+              <div
+                class="transaction-amount negative">
+
+                ${money(amount)}
+
+              </div>
+
+            </div>
+
+          `;
+
+        }
+      )
+      .join("");
+
+}
+
+
+/* ==========================
+   FORECAST
+========================== */
+
+
+function renderForecast() {
+
+  const income =
+    monthlyIncome();
+
+  const expenses =
+    monthlyExpenses();
+
+
+  const monthlyResult =
+    income -
+    expenses;
+
+
+  const container =
+    document.getElementById(
+      "forecast"
+    );
+
+
+  if (
+    income === 0 &&
+    expenses === 0
+  ) {
+
+    container.innerHTML =
+      `
+        <div class="empty">
+
+          MoneyOS a besoin de plusieurs
+          données pour produire des
+          projections fiables.
+
+        </div>
+      `;
+
+    return;
+
+  }
+
+
+  container.innerHTML = `
+
+    <div style="
+      font-size:13px;
+      line-height:1.6;
+    ">
+
+      ${
+        monthlyResult >= 0
+          ? `
+            Si ton rythme actuel
+            reste similaire, tu génères
+            environ
+
+            <strong>
+              ${money(
+                monthlyResult
+              )}
+            </strong>
+
+            de capital supplémentaire
+            par mois.
+          `
+          : `
+            Ton rythme actuel représente
+            un déficit mensuel d'environ
+
+            <strong class="negative">
+              ${money(
+                Math.abs(
+                  monthlyResult
+                )
+              )}
+            </strong>.
+          `
+      }
+
+    </div>
+
+  `;
+
+}
+
+
+/* ==========================
+   SETTINGS
+========================== */
+
+
+function saveInitialBalance() {
+
+  state.initialBalance =
+    Number(
+      document.getElementById(
+        "initialBalance"
+      ).value
+    ) || 0;
+
+
+  saveData();
+
+  renderAll();
+
+  alert(
+    "Solde initial enregistré."
+  );
+
+}
+
+
+/* ==========================
+   EXPORT
+========================== */
+
+
+function exportData() {
+
+  const file =
+    new Blob(
+      [
+        JSON.stringify(
+          state,
+          null,
+          2
+        )
+      ],
+      {
+        type:
+          "application/json"
+      }
+    );
+
+
+  const url =
+    URL.createObjectURL(
+      file
+    );
+
+
+  const link =
+    document.createElement(
+      "a"
+    );
+
+
+  link.href = url;
+
+  link.download =
+    "moneyos-backup.json";
+
+
+  link.click();
+
+
+  URL.revokeObjectURL(
+    url
+  );
+
+}
+
+
+/* ==========================
+   RESET
+========================== */
+
+
+function resetData() {
+
+  const confirmation =
+    confirm(
+      "Supprimer toutes les données MoneyOS de cet appareil ?"
+    );
+
+
+  if (!confirmation) {
+    return;
+  }
+
+
+  state = {
+
+    initialBalance: 0,
+
+    transactions: [],
+
+    budgets: [],
+
+    goals: []
+
+  };
+
+
+  saveData();
+
+  renderAll();
+
+}
+
+
+/* ==========================
+   SECURITY
+========================== */
+
+
+function escapeHTML(
+  value
+) {
+
+  return String(
+    value
+  ).replace(
+    /[&<>"']/g,
+    character => {
+
+      const map = {
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+      };
+
+
+      return map[
+        character
+      ];
+
+    }
+  );
+
+}
+
+
+/* ==========================
+   DATE
+========================== */
+
+
+function formatDate(
+  date
+) {
+
+  if (!date) {
+    return "";
+  }
+
+
+  const parts =
+    date.split("-");
+
+
+  return `
+    ${parts[2]}/${parts[1]}/${parts[0]}
+  `;
+
+}
+
+
+/* ==========================
+   RENDER ALL
+========================== */
+
+
+function renderAll() {
+
+  document.getElementById(
+    "totalBalance"
+  ).textContent =
+    money(
+      totalBalance()
+    );
+
+
+  const income =
+    monthlyIncome();
+
+
+  const expenses =
+    monthlyExpenses();
+
+
+  const savings =
+    monthlySavings();
+
+
+  document.getElementById(
+    "incomeValue"
+  ).textContent =
+    money(income);
+
+
+  document.getElementById(
+    "expenseValue"
+  ).textContent =
+    money(expenses);
+
+
+  document.getElementById(
+    "savingValue"
+  ).textContent =
+    money(savings);
+
+
+  const savingRate =
+    income > 0
+      ? (
+          savings /
+          income
+        ) * 100
+      : 0;
+
+
+  document.getElementById(
+    "savingRate"
+  ).textContent =
+    `${savingRate.toFixed(0)} %`;
+
+
+  const monthlyBalance =
+    income -
+    expenses;
+
+
+  const monthlyBalanceElement =
+    document.getElementById(
+      "monthlyBalance"
+    );
+
+
+  monthlyBalanceElement.textContent =
+    `${
+      monthlyBalance >= 0
+        ? "+"
+        : "-"
+    }${money(
+      Math.abs(
+        monthlyBalance
+      )
+    )} ce mois`;
+
+
+  monthlyBalanceElement.className =
+    monthlyBalance >= 0
+      ? "positive"
+      : "negative";
+
+
+  /* RECENT */
+
+  const recent =
+    state.transactions
+      .slice(0, 5);
+
+
+  const recentContainer =
+    document.getElementById(
+      "recentTransactions"
+    );
+
+
+  recentContainer.innerHTML =
+    recent.length
+      ? recent
+          .map(
+            transaction =>
+              transactionHTML(
+                transaction
+              )
+          )
+          .join("")
+      : `
+          <div class="empty">
+            Aucun mouvement pour le moment.
+          </div>
+        `;
+
+
+  /* ALL */
+
+  const allContainer =
+    document.getElementById(
+      "allTransactions"
+    );
+
+
+  allContainer.innerHTML =
+    state.transactions.length
+      ? state.transactions
+          .map(
+            transaction =>
+              transactionHTML(
+                transaction,
+                true
+              )
+          )
+          .join("")
+      : `
+          <div class="empty">
+            Aucune transaction.
+          </div>
+        `;
+
+
+  /* AI */
+
+  generateInsights();
+
+
+  /* OTHER */
+
+  renderBudgets();
+
+  renderGoals();
+
+  renderAnalytics();
+
+
+  document.getElementById(
+    "initialBalance"
+  ).value =
+    state.initialBalance;
+
+}
+
+
+/* ==========================
+   INIT
+========================== */
+
+
+loadData();
+
+
+document.getElementById(
+  "transactionDate"
+).value =
+  today();
+
+
+renderAll();
+
+
+/* PWA */
+
+if (
+  "serviceWorker"
+  in navigator
+) {
+
+  navigator.serviceWorker
+    .register(
+      "./sw.js"
+    )
+    .catch(
+      error =>
+        console.log(
+          "Service Worker:",
+          error
+        )
+    );
+
+}
+
+</script>
+
+</body>
+</html>
