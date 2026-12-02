@@ -1,4 +1,4 @@
-const CACHE_NAME = "moneyos-v2.1";
+const CACHE_NAME = "moneyos-v2-1";
 
 const FILES_TO_CACHE = [
   "./",
@@ -7,22 +7,18 @@ const FILES_TO_CACHE = [
   "./sw.js"
 ];
 
-
 self.addEventListener(
   "install",
   event => {
 
     event.waitUntil(
-
-      caches.open(
-        CACHE_NAME
-      ).then(
-        cache =>
-          cache.addAll(
-            FILES_TO_CACHE
-          )
-      )
-
+      caches.open(CACHE_NAME)
+        .then(
+          cache =>
+            cache.addAll(
+              FILES_TO_CACHE
+            )
+        )
     );
 
     self.skipWaiting();
@@ -30,33 +26,27 @@ self.addEventListener(
   }
 );
 
-
 self.addEventListener(
   "activate",
   event => {
 
     event.waitUntil(
 
-      caches.keys().then(
-        keys =>
-
-          Promise.all(
-
-            keys
-              .filter(
-                key =>
-                  key !== CACHE_NAME
-              )
-              .map(
-                key =>
-                  caches.delete(
-                    key
-                  )
-              )
-
-          )
-
-      )
+      caches.keys()
+        .then(
+          keys =>
+            Promise.all(
+              keys
+                .filter(
+                  key =>
+                    key !== CACHE_NAME
+                )
+                .map(
+                  key =>
+                    caches.delete(key)
+                )
+            )
+        )
 
     );
 
@@ -64,7 +54,6 @@ self.addEventListener(
 
   }
 );
-
 
 self.addEventListener(
   "fetch",
@@ -74,19 +63,12 @@ self.addEventListener(
 
       caches.match(
         event.request
-      ).then(
-        cached => {
-
-          if (cached) {
-            return cached;
-          }
-
-          return fetch(
-            event.request
-          );
-
-        }
       )
+        .then(
+          cached =>
+            cached ||
+            fetch(event.request)
+        )
 
     );
 
