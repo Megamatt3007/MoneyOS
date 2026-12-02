@@ -1,12 +1,11 @@
 {
   "name": "MoneyOS",
   "short_name": "MoneyOS",
-  "description": "Gestionnaire financier personnel intelligent",
+  "description": "Gestion financière personnelle et analyse de patrimoine.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#09090b",
   "theme_color": "#09090b",
   "orientation": "portrait",
-  "lang": "fr",
-  "icons": []
+  "lang": "fr"
 }
